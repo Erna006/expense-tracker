@@ -1,12 +1,16 @@
 # Expense Tracker CLI
 
-Simple command-line tool to log and summarize personal expenses in JSON format.
+Command-line utility to log personal expenses and generate category summaries (`text`, `csv`, `markdown`) backed by atomic JSON storage.
 
-## Usage
+## Setup
 ```bash
-python3 -m src.expense_tracker.cli add --amount 25.50 --category food --note "Lunch"
-python3 -m src.expense_tracker.cli summary
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 
-#### 3. `src/expense_tracker/__init__.py`
-```python
-"""Expense Tracker package."""
+Usage
+python3 -m src.expense_tracker.cli add --amount 25.50 --category food --note "Lunch" --tax-rate 12
+python3 -m src.expense_tracker.cli summary --format markdown
+
+Running Tests
+pytest -v
