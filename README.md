@@ -7,10 +7,15 @@ Command-line utility to log personal expenses and generate category summaries (`
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+```
 
-Usage
+## Usage
+```bash
 python3 -m src.expense_tracker.cli add --amount 25.50 --category food --note "Lunch" --tax-rate 12
 python3 -m src.expense_tracker.cli summary --format markdown
+```
 
-Running Tests
+## Running Tests
+```bash
 pytest -v
+```
