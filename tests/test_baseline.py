@@ -1,0 +1,36 @@
+from pathlib import Path
+from src.expense_tracker.cli import add_expense, generate_report, main
+from src.expense_tracker.storage import load_expenses
+
+
+def test_add_and_load_expense(tmp_path: Path) -> None:
+    db = tmp_path / "test_expenses.json"
+    record = add_expense(amount=15.0, category="Food", note="Coffee", db_path=db)
+    assert record["id"] == 1
+    assert record["amount"] == 15.0
+    assert record["category"] == "food"
+
+    loaded = load_expenses(db)
+    assert len(loaded) == 1
+    assert loaded[0]["note"] == "Coffee"
+
+
+def test_generate_text_and_csv_report() -> None:
+    sample = [
+        {"id": 1, "amount": 10.0, "category": "food", "note": "", "created_at": "2026-11-26T00:00:00Z"},
+        {"id": 2, "amount": 20.5, "category": "transport", "note": "", "created_at": "2026-11-26T00:00:00Z"},
+    ]
+    text_out = generate_report(sample, fmt="text")
+    assert "Total: 30.50" in text_out
+    assert "- food: 10.00" in text_out
+
+    csv_out = generate_report(sample, fmt="csv")
+    assert "TOTAL,30.50" in csv_out
+
+
+def test_cli_end_to_end(tmp_path: Path, capsys) -> None:
+    db = tmp_path / "cli.json"
+    exit_code = main(["--db", str(db), "add", "--amount", "42", "--category", "books"])
+    assert exit_code == 0
+    captured = capsys.readouterr()
+    assert "Added #1: 42.00 [books]" in captured.out
